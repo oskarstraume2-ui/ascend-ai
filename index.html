@@ -11,14 +11,15 @@
     :root {
       --bg: #0d0d10;
       --surface: #17171c;
-      --surface-2: #1f1f26;
-      --border: #2c2c36;
-      --text: #f4f4f6;
-      --muted: #9a9aa6;
+      --surface-2: #1f1f27;
+      --surface-3: #262631;
+      --border: #2e2e3a;
+      --text: #f5f5f8;
+      --muted: #9e9eab;
       --accent: #f5a623;
       --accent-soft: rgba(245, 166, 35, 0.16);
-      --danger: #ef4444;
       --ok: #22c55e;
+      --info: #60a5fa;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -26,117 +27,172 @@
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
     }
-    .app { max-width: 520px; margin: 0 auto; padding: 14px 16px 24px; }
-    .top-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: calc(14px + env(safe-area-inset-top)) 14px 28px;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(13, 13, 16, 0.92);
+      backdrop-filter: blur(14px);
+      padding: 6px 0 8px;
+    }
     .circle-btn {
-      width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text); display: grid; place-items: center;
-      font-size: 18px; cursor: pointer; flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); display: grid; place-items: center;
+      font-size: 16px; cursor: pointer; flex-shrink: 0;
     }
+    .circle-btn:active { transform: scale(0.96); }
     .brand-meta { flex: 1; min-width: 0; }
     .brand-row { display: flex; align-items: center; gap: 8px; }
-    .brand-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-title { font-size: 19px; font-weight: 750; letter-spacing: -0.02em; }
     .lvl-pill {
-      background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(245,166,35,.35);
-      font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(245, 166, 35, 0.35);
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
     }
-    .xp-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
-    .xp-track { flex: 1; height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .xp-row { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+    .xp-track { flex: 1; height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
     .xp-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .25s ease; }
-    .xp-label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .xp-label { font-size: 11px; color: var(--muted); white-space: nowrap; }
     .streak-pill {
       background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
-      padding: 6px 11px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 5px;
+      padding: 6px 10px; font-size: 12px; font-weight: 650; white-space: nowrap;
     }
     .stats-strip {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px;
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
       scrollbar-width: none;
     }
     .stats-strip::-webkit-scrollbar { display: none; }
     .stat-chip {
       background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
-      padding: 7px 12px; font-size: 13px; color: var(--muted); white-space: nowrap;
+      padding: 7px 12px; font-size: 12px; color: var(--muted); white-space: nowrap;
       display: flex; gap: 7px; align-items: center;
     }
-    .stat-chip strong { color: var(--text); font-weight: 700; }
+    .stat-chip strong { color: var(--text); font-weight: 750; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 14px; margin-bottom: 14px;
+      padding: 14px; margin-bottom: 12px;
     }
     .card-head {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 750; letter-spacing: 0.07em; text-transform: uppercase;
       color: var(--muted); margin-bottom: 10px;
     }
-    .mode-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .pill-btn {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+      border-radius: 999px; padding: 8px 13px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
     .pill-btn.active { background: var(--accent); color: #111; border-color: var(--accent); }
-    .preset-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .preset-btn {
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+      border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 650; cursor: pointer;
     }
     .preset-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .lock-banner {
+      background: var(--accent-soft); border: 1px solid rgba(245,166,35,.35);
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px;
+    }
     .task-row {
-      display: flex; align-items: center; gap: 12px; padding: 12px 6px;
-      border-top: 1px solid rgba(255,255,255,.06);
+      display: flex; align-items: center; gap: 11px; padding: 12px 4px;
+      border-top: 1px solid rgba(255,255,255,0.06);
     }
     .task-row:first-of-type { border-top: 0; }
     .check-btn {
       width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--border);
       background: transparent; color: #111; display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+      font-weight: 800;
     }
     .check-btn.done { background: var(--accent); border-color: var(--accent); }
     .task-body { flex: 1; min-width: 0; }
-    .task-title { font-size: 15px; font-weight: 500; line-height: 1.3; }
+    .task-title { font-size: 14px; font-weight: 550; line-height: 1.32; }
     .task-title.done { text-decoration: line-through; color: var(--muted); }
     .task-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .task-sub span { color: var(--accent); font-weight: 600; }
-    .icon-action {
-      background: transparent; border: 0; color: var(--muted); font-size: 17px;
-      padding: 6px; cursor: pointer; border-radius: 8px;
+    .task-sub span { color: var(--accent); font-weight: 650; }
+    .icon-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+      width: 32px; height: 32px; border-radius: 9px; cursor: pointer; font-size: 14px;
     }
-    .lock-banner {
-      background: var(--accent-soft); border: 1px solid rgba(245,166,35,.35);
-      border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px;
-    }
-    .timer-big { font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: center; margin: 8px 0; }
-    .app-timer-row {
+    .app-card {
+      width: 100%; text-align: left;
       display: flex; justify-content: space-between; align-items: center;
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px 14px; margin-bottom: 8px;
+      padding: 12px 14px; margin-bottom: 8px; color: var(--text); cursor: pointer;
     }
-    .override-btn {
-      width: 100%; margin-top: 8px; padding: 13px; border-radius: 14px;
-      border: 1px solid rgba(239,68,68,.45); background: rgba(239,68,68,.12);
-      color: #fca5a5; font-weight: 700; cursor: pointer;
+    .app-card.selected { border-color: var(--accent); background: rgba(245, 166, 35, 0.11); }
+    .app-badge { font-size: 11px; color: var(--accent); font-weight: 700; margin-top: 2px; }
+    .app-badge.muted { color: var(--muted); font-weight: 500; }
+    .timer-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; margin-bottom: 12px; text-align: center;
+    }
+    .timer-big { font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 4px 0; }
+    .cue-text { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .preview-img {
+      width: 100%; max-height: 240px; object-fit: cover; border-radius: 14px;
+      border: 1px solid var(--border); margin: 10px 0;
+    }
+    input, textarea, select {
+      width: 100%; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      font-size: 14px; font-family: inherit;
+    }
+    .chat-log {
+      display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto;
+      margin-bottom: 10px; padding-right: 2px;
+    }
+    .msg {
+      padding: 10px 12px; border-radius: 14px; font-size: 13px; line-height: 1.45;
+      max-width: 88%; white-space: pre-wrap;
+    }
+    .msg.user { align-self: flex-end; background: var(--accent); color: #111; font-weight: 600; }
+    .msg.bot { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--border); }
+    .chat-form { display: flex; gap: 8px; }
+    .chat-form input { flex: 1; }
+    .send-btn {
+      background: var(--accent); color: #111; border: 0; border-radius: 12px;
+      padding: 0 16px; font-weight: 750; cursor: pointer;
     }
     .nav {
       position: fixed; left: 0; right: 0; bottom: 0;
-      background: rgba(18, 18, 23, .96); backdrop-filter: blur(14px);
+      background: rgba(16, 16, 21, 0.96); backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
-      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; z-index: 30;
     }
     .nav-btn {
-      background: transparent; border: 0; color: var(--muted); display: flex; flex-direction: column;
-      align-items: center; gap: 4px; font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px;
+      background: transparent; border: 0; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 650; cursor: pointer; padding: 4px;
     }
     .nav-btn.active { color: var(--accent); }
     .nav-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.9; }
     .hidden { display: none !important; }
+    .toast {
+      position: fixed; left: 50%; bottom: calc(82px + env(safe-area-inset-bottom));
+      transform: translateX(-50%); background: var(--surface-3); color: var(--text);
+      border: 1px solid var(--accent); padding: 9px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 650; z-index: 50; box-shadow: 0 8px 24px rgba(0,0,0,.45);
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="top-bar">
-      <button class="circle-btn" id="closeOrResetBtn" title="Reset view">✕</button>
+      <button class="circle-btn" id="restoreQuestsBtn" title="Restore hidden quests">↺</button>
       <div class="brand-meta">
         <div class="brand-row">
           <span class="brand-title">Ascend AI</span>
@@ -148,14 +204,15 @@
         </div>
       </div>
       <div class="streak-pill">🔥 <span id="streakVal">1 d</span></div>
-      <button class="circle-btn" id="settingsGearBtn" title="Settings">⚙</button>
+      <button class="circle-btn" id="openSettingsBtn" title="Settings">⚙</button>
     </div>
 
     <div class="stats-strip" id="statsStrip"></div>
 
+    <!-- TODAY -->
     <section id="tab-today">
       <div class="lock-banner hidden" id="manualLockBanner">
-        <span>Locked manually — won't reset at midnight.</span>
+        <span>Manual mode lock active — won't auto-switch.</span>
         <button class="pill-btn" id="backToAutoBtn">Back to Auto</button>
       </div>
 
@@ -164,56 +221,125 @@
           <span>Schedule Mode</span>
           <span id="modeStatus">Auto</span>
         </div>
-        <div class="mode-pills" id="modePills"></div>
-        <div class="preset-row">
+        <div class="pill-row" id="modePills"></div>
+        <div class="grid-2">
           <button class="preset-btn" id="lowBatteryBtn">🔋 Low-Battery</button>
           <button class="preset-btn" id="examCrunchBtn">📚 Exam Crunch</button>
         </div>
       </div>
 
       <div id="questSections"></div>
+
+      <div class="card">
+        <div class="card-head"><span>Add Custom Quest</span><span>+XP</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <input id="newQuestTitle" placeholder="Quest title (e.g. 20m deep study)" />
+          <div class="grid-2">
+            <select id="newQuestStat">
+              <option>Fitness</option>
+              <option>Discipline</option>
+              <option>Confidence</option>
+              <option>Aesthetics</option>
+            </select>
+            <select id="newQuestSlot">
+              <option value="MORNING · BEFORE 08:30">Morning</option>
+              <option value="AFTERNOON · 14:15 – 18:00">Afternoon</option>
+            </select>
+          </div>
+          <button class="send-btn" style="padding:10px;" id="addQuestBtn">Add Quest</button>
+        </div>
+      </div>
     </section>
 
+    <!-- SCAN & LOG -->
     <section id="tab-scan" class="hidden">
       <div class="card">
-        <div class="card-head"><span>Scan &amp; Log</span><span>Quick XP</span></div>
-        <p style="color:var(--muted);margin:0 0 12px;font-size:14px;">Log a quick check-in or physical habit to award stat XP.</p>
-        <div class="mode-pills">
-          <button class="pill-btn" onclick="awardStat('Fitness', 15, 'Hydration / Workout Log')">+15 Fitness</button>
-          <button class="pill-btn" onclick="awardStat('Discipline', 15, 'Deep Focus Log')">+15 Discipline</button>
-          <button class="pill-btn" onclick="awardStat('Confidence', 15, 'Posture / Check-in')">+15 Confidence</button>
-          <button class="pill-btn" onclick="awardStat('Aesthetics', 15, 'Skincare / Grooming')">+15 Aesthetics</button>
+        <div class="card-head"><span>Scan &amp; Log</span><span>Camera + OCR</span></div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <label class="preset-btn active" style="text-align:center;">
+            📷 Scan with Camera
+            <input type="file" accept="image/*" capture="environment" id="cameraInput" class="hidden" />
+          </label>
+          <label class="preset-btn" style="text-align:center;">
+            🖼 Upload Image
+            <input type="file" accept="image/*" id="uploadInput" class="hidden" />
+          </label>
         </div>
+        <img id="scanPreview" class="preview-img hidden" alt="Scanned preview" />
+        <div id="scanExtractStatus" class="cue-text">Capture a meal, workout board, label, or notes page to scan.</div>
+        <textarea id="scanNote" rows="2" placeholder="Scanned text or quick log note..."></textarea>
+        <div class="pill-row" style="margin-top:8px;">
+          <select id="scanStat" style="width:auto;flex:1;">
+            <option>Fitness</option>
+            <option>Discipline</option>
+            <option>Confidence</option>
+            <option>Aesthetics</option>
+          </select>
+          <button class="send-btn" id="saveScanBtn">+15 XP &amp; Save</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span>Recent Scans &amp; Logs</span><span id="scanCount">0</span></div>
+        <div id="scanHistory"></div>
       </div>
     </section>
 
+    <!-- AI COACH -->
     <section id="tab-coach" class="hidden">
       <div class="card">
-        <div class="card-head"><span>AI Coach</span><span>Status</span></div>
-        <p id="coachSummary" style="margin:0;line-height:1.5;font-size:14px;"></p>
+        <div class="card-head"><span>AI Coach</span><span id="coachModeBadge">Local + Optional API</span></div>
+        <div class="pill-row">
+          <button class="pill-btn" data-prompt="What should I do next based on my lowest stat?">Next best stat</button>
+          <button class="pill-btn" data-prompt="Give me a 5-minute exercise alternative to planks.">Exercise swap</button>
+          <button class="pill-btn" data-prompt="Review my progress and today's schedule.">Progress check</button>
+        </div>
+        <div class="chat-log" id="chatLog"></div>
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" placeholder="Ask AI Coach anything..." autocomplete="off" />
+          <button class="send-btn" type="submit">Send</button>
+        </form>
       </div>
     </section>
 
+    <!-- FOCUS LOCK -->
     <section id="tab-focus" class="hidden">
       <div class="card">
-        <div class="card-head"><span>Per-App Focus Lock</span><span>30s Plank = 1m</span></div>
-        <div class="timer-big" id="plankDisplay">00s / 30s</div>
-        <div class="preset-row" style="margin-bottom:12px;">
-          <button class="preset-btn active" id="plankToggleBtn">Start Plank</button>
-          <button class="preset-btn" id="addMinuteBtn">+1 Min (30 sec)</button>
+        <div class="card-head"><span>Target App (Tap to Switch)</span><span id="selectedAppLabel">TikTok</span></div>
+        <div id="appList"></div>
+        <div class="grid-2" style="margin-top:8px;">
+          <button class="preset-btn" id="add1mBtn">+1 min target</button>
+          <button class="preset-btn" id="add5mBtn">+5 min target</button>
         </div>
-        <div id="appTimers"></div>
-        <button class="override-btn" id="overrideBtn">Emergency Override (3m)</button>
-        <div id="overrideStatus" style="margin-top:8px;font-size:12px;color:var(--muted);text-align:center;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span>Exercise Unlock</span><span id="rateLabel">30s = 1m</span></div>
+        <div class="pill-row" id="exercisePills"></div>
+        <div class="timer-box">
+          <div class="cue-text" id="exerciseCue">Brace core, keep hips level, breathe steady.</div>
+          <div class="timer-big" id="exerciseDisplay">00s / 30s</div>
+          <div class="grid-2">
+            <button class="preset-btn active" id="exerciseToggleBtn">Start</button>
+            <button class="preset-btn" id="exerciseCompleteBtn">Claim Reward (+1m)</button>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- SETTINGS -->
     <section id="tab-settings" class="hidden">
       <div class="card">
-        <div class="card-head"><span>Settings &amp; Storage</span><span>ascend_ai_v5</span></div>
-        <div class="mode-pills">
-          <button class="pill-btn" id="resetOverridesBtn">Reset Emergency Overrides</button>
-          <button class="pill-btn" id="wipeDataBtn">Reset All Data</button>
+        <div class="card-head"><span>Settings</span><span>ascend_ai_v5</span></div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <div class="cue-text" style="text-align:left;margin-bottom:4px;">Optional Gemini API Key (for live AI Coach replies)</div>
+            <input id="apiKeyInput" type="password" placeholder="AIza..." />
+          </div>
+          <div class="pill-row">
+            <button class="pill-btn active" id="saveSettingsBtn">Save Settings</button>
+            <button class="pill-btn" id="resetTimersBtn">Reset App Timers</button>
+            <button class="pill-btn" id="wipeAllBtn">Wipe All Data</button>
+          </div>
         </div>
       </div>
     </section>
@@ -238,11 +364,20 @@
     </button>
   </nav>
 
+  <div class="toast hidden" id="toast"></div>
+
   <script>
     const STORAGE_KEY = "ascend_ai_v5";
     const MODES = ["School", "Weekend", "Holiday", "Sick/Rest"];
     const APPS = ["TikTok", "YouTube", "Instagram", "Snapchat", "Reddit"];
-    const DEFAULT_SECTIONS = {
+    const EXERCISES = {
+      Plank: { target: 30, unit: "s", rewardSec: 60, stat: "Fitness", cue: "Forearms down, glutes tight, straight spine." },
+      "Push-ups": { target: 15, unit: " reps", rewardSec: 90, stat: "Fitness", cue: "Chest near floor, elbows ~45°, lock out smoothly." },
+      Squats: { target: 20, unit: " reps", rewardSec: 90, stat: "Fitness", cue: "Knees track toes, weight mid-foot, stand tall." },
+      "Wall Sit": { target: 45, unit: "s", rewardSec: 90, stat: "Discipline", cue: "Thighs parallel, back flat against the wall." },
+      "Jumping Jacks": { target: 30, unit: " reps", rewardSec: 60, stat: "Fitness", cue: "Soft landings, full overhead reach." }
+    };
+    const BASE_SECTIONS = {
       "MORNING · BEFORE 08:30": [
         { id: "m1", title: "Drink a full glass of warm water or herbal tea", stat: "Fitness", xp: 10 },
         { id: "m2", title: "Take a gentle 5-min stretch in bed", stat: "Fitness", xp: 10 },
@@ -255,78 +390,99 @@
       ]
     };
 
-    const defaultState = () => ({
-      xp: 20,
-      streak: 1,
-      mode: "School",
-      manualLock: false,
-      lowBattery: false,
-      examCrunch: false,
-      stats: { Fitness: 3, Discipline: 1, Confidence: 1, Aesthetics: 1 },
-      done: {},
-      hidden: {},
-      overridesUsed: 0,
-      appSeconds: { TikTok: 64, YouTube: 0, Instagram: 0, Snapchat: 0, Reddit: 0 },
-      targetApp: "TikTok"
-    });
+    function defaultState() {
+      return {
+        xp: 20,
+        streak: 1,
+        mode: "School",
+        manualLock: false,
+        lowBattery: false,
+        examCrunch: false,
+        stats: { Fitness: 3, Discipline: 1, Confidence: 1, Aesthetics: 1 },
+        done: {},
+        hidden: {},
+        customQuests: [],
+        targetApp: "TikTok",
+        exercise: "Plank",
+        appSeconds: { TikTok: 484, YouTube: 0, Instagram: 0, Snapchat: 0, Reddit: 0 },
+        scans: [],
+        chat: [
+          { role: "bot", text: "Hey — I'm online. Ask me for workout swaps, stat priorities, or a quick plan for your current mode." }
+        ],
+        apiKey: ""
+      };
+    }
 
     let state = loadState();
-    let plankSec = 0;
-    let plankInterval = null;
+    let exProgress = 0;
+    let exTimer = null;
+    let latestScanDataUrl = "";
 
     function loadState() {
       try {
+        const d = defaultState();
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        return raw ? { ...defaultState(), ...raw, stats: { ...defaultState().stats, ...(raw.stats || {}) } } : defaultState();
+        if (!raw) return d;
+        return {
+          ...d,
+          ...raw,
+          stats: { ...d.stats, ...(raw.stats || {}) },
+          appSeconds: { ...d.appSeconds, ...(raw.appSeconds || {}) },
+          chat: Array.isArray(raw.chat) && raw.chat.length ? raw.chat : d.chat,
+          scans: Array.isArray(raw.scans) ? raw.scans : []
+        };
       } catch { return defaultState(); }
     }
-    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
-    function levelInfo() {
-      const level = Math.floor(state.xp / 100) + 1;
-      const inLevel = state.xp % 100;
-      return { level, inLevel, pct: inLevel };
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     }
 
-    function awardStat(stat, xp, label) {
-      state.xp += xp;
-      state.stats[stat] = (state.stats[stat] || 0) + 1;
-      saveState();
-      render();
-      if (label) alert(`Logged: ${label} (+${xp} XP)`);
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 1900);
+    }
+
+    function allTasksBySection() {
+      const out = {
+        "MORNING · BEFORE 08:30": [...BASE_SECTIONS["MORNING · BEFORE 08:30"]],
+        "AFTERNOON · 14:15 – 18:00": [...BASE_SECTIONS["AFTERNOON · 14:15 – 18:00"]]
+      };
+      for (const q of state.customQuests) {
+        if (!out[q.slot]) out[q.slot] = [];
+        out[q.slot].push(q);
+      }
+      return out;
     }
 
     function render() {
-      const { level, inLevel, pct } = levelInfo();
+      const level = Math.floor(state.xp / 100) + 1;
+      const inLvl = state.xp % 100;
       document.getElementById("lvlPill").textContent = `Lvl ${level}`;
-      document.getElementById("xpFill").style.width = `${pct}%`;
-      document.getElementById("xpLabel").textContent = `${inLevel}/100 XP`;
+      document.getElementById("xpFill").style.width = `${inLvl}%`;
+      document.getElementById("xpLabel").textContent = `${inLvl}/100 XP`;
       document.getElementById("streakVal").textContent = `${state.streak} d`;
 
       document.getElementById("statsStrip").innerHTML = Object.entries(state.stats)
         .map(([k, v]) => `<div class="stat-chip"><span>${k}</span><strong>${v}</strong></div>`).join("");
 
       document.getElementById("manualLockBanner").classList.toggle("hidden", !state.manualLock);
-      document.getElementById("modeStatus").textContent = state.manualLock ? "Manual Lock" : "Auto";
-
+      document.getElementById("modeStatus").textContent = state.manualLock ? "Manual" : "Auto";
       document.getElementById("modePills").innerHTML = MODES.map(m =>
         `<button class="pill-btn ${state.mode === m ? "active" : ""}" data-mode="${m}">${m}</button>`
       ).join("");
-
-      document.querySelectorAll("[data-mode]").forEach(btn => {
-        btn.onclick = () => {
-          state.mode = btn.dataset.mode;
-          state.manualLock = true;
-          saveState();
-          render();
-        };
+      document.querySelectorAll("[data-mode]").forEach(b => {
+        b.onclick = () => { state.mode = b.dataset.mode; state.manualLock = true; saveState(); render(); };
       });
-
       document.getElementById("lowBatteryBtn").classList.toggle("active", state.lowBattery);
       document.getElementById("examCrunchBtn").classList.toggle("active", state.examCrunch);
 
-      const sectionsHtml = Object.entries(DEFAULT_SECTIONS).map(([heading, tasks]) => {
-        const visible = tasks.filter(t => !state.hidden[t.id]);
+      const sections = allTasksBySection();
+      document.getElementById("questSections").innerHTML = Object.entries(sections).map(([heading, list]) => {
+        const visible = list.filter(t => !state.hidden[t.id]);
         const doneCount = visible.filter(t => state.done[t.id]).length;
         return `
           <div class="card">
@@ -340,116 +496,278 @@
                     <div class="task-title ${isDone ? "done" : ""}">${t.title}</div>
                     <div class="task-sub">${t.stat} · <span>+${t.xp} XP</span></div>
                   </div>
-                  <button class="icon-action" data-swap="${t.id}" title="Swap">↻</button>
-                  <button class="icon-action" data-hide="${t.id}" title="Dismiss">✕</button>
+                  <button class="icon-btn" data-swap="${t.id}" title="Reset task">↻</button>
+                  <button class="icon-btn" data-hide="${t.id}" title="Hide task">✕</button>
                 </div>`;
             }).join("")}
           </div>`;
       }).join("");
-      document.getElementById("questSections").innerHTML = sectionsHtml;
 
       document.querySelectorAll("[data-check]").forEach(btn => {
         btn.onclick = () => {
           const id = btn.dataset.check;
-          const task = Object.values(DEFAULT_SECTIONS).flat().find(x => x.id === id);
+          const task = Object.values(allTasksBySection()).flat().find(x => x.id === id);
+          if (!task) return;
           if (!state.done[id]) {
             state.done[id] = true;
             state.xp += task.xp;
             state.stats[task.stat] = (state.stats[task.stat] || 0) + 1;
+            showToast(`+${task.xp} XP · ${task.stat}`);
           } else {
             delete state.done[id];
             state.xp = Math.max(0, state.xp - task.xp);
           }
-          saveState();
-          render();
+          saveState(); render();
         };
       });
-
-      document.querySelectorAll("[data-hide]").forEach(btn => {
-        btn.onclick = () => { state.hidden[btn.dataset.hide] = true; saveState(); render(); };
-      });
-
       document.querySelectorAll("[data-swap]").forEach(btn => {
-        btn.onclick = () => { delete state.done[btn.dataset.swap]; saveState(); render(); };
+        btn.onclick = () => { delete state.done[btn.dataset.swap]; saveState(); render(); showToast("Task reset"); };
+      });
+      document.querySelectorAll("[data-hide]").forEach(btn => {
+        btn.onclick = () => { state.hidden[btn.dataset.hide] = true; saveState(); render(); showToast("Task hidden"); };
       });
 
-      document.getElementById("appTimers").innerHTML = APPS.map(app => {
+      // Focus Lock
+      document.getElementById("selectedAppLabel").textContent = state.targetApp;
+      document.getElementById("appList").innerHTML = APPS.map(app => {
         const sec = state.appSeconds[app] || 0;
         const mm = String(Math.floor(sec / 60)).padStart(2, "0");
         const ss = String(sec % 60).padStart(2, "0");
+        const selected = state.targetApp === app;
         return `
-          <div class="app-timer-row">
+          <button class="app-card ${selected ? "selected" : ""}" data-app="${app}">
             <div>
-              <div style="font-weight:700">${app}</div>
-              <div style="font-size:12px;color:var(--muted)">${state.targetApp === app ? "Selected target" : "Locked / separate timer"}</div>
+              <div style="font-weight:700;font-size:15px">${app}</div>
+              <div class="app-badge ${selected ? "" : "muted"}">${selected ? "Selected target — tap another to switch" : "Tap to select target"}</div>
             </div>
-            <strong style="color:var(--accent);font-variant-numeric:tabular-nums">${mm}:${ss}</strong>
-          </div>`;
+            <strong style="color:var(--accent);font-variant-numeric:tabular-nums;font-size:16px">${mm}:${ss}</strong>
+          </button>`;
       }).join("");
+      document.querySelectorAll("[data-app]").forEach(btn => {
+        btn.onclick = () => {
+          state.targetApp = btn.dataset.app;
+          saveState(); render();
+          showToast(`Target set to ${state.targetApp}`);
+        };
+      });
 
-      document.getElementById("plankDisplay").textContent = `${String(plankSec).padStart(2, "0")}s / 30s`;
-      document.getElementById("overrideStatus").textContent = `Emergency overrides used: ${state.overridesUsed}`;
-      document.getElementById("coachSummary").textContent =
-        `Mode: ${state.mode} · Level ${level} (${state.xp} total XP) · Overrides used: ${state.overridesUsed}.`;
+      const ex = EXERCISES[state.exercise] || EXERCISES.Plank;
+      document.getElementById("rateLabel").textContent = `${ex.target}${ex.unit} = ${Math.round(ex.rewardSec / 60)}m`;
+      document.getElementById("exercisePills").innerHTML = Object.keys(EXERCISES).map(name =>
+        `<button class="pill-btn ${state.exercise === name ? "active" : ""}" data-ex="${name}">${name}</button>`
+      ).join("");
+      document.querySelectorAll("[data-ex]").forEach(btn => {
+        btn.onclick = () => {
+          stopExercise();
+          state.exercise = btn.dataset.ex;
+          exProgress = 0;
+          saveState(); render();
+        };
+      });
+      document.getElementById("exerciseCue").textContent = ex.cue;
+      document.getElementById("exerciseDisplay").textContent = `${String(exProgress).padStart(2, "0")}${ex.unit} / ${ex.target}${ex.unit}`;
+      document.getElementById("exerciseToggleBtn").textContent = exTimer ? "Pause" : "Start";
+
+      // Scan & Log
+      document.getElementById("scanCount").textContent = String(state.scans.length);
+      document.getElementById("scanHistory").innerHTML = state.scans.length
+        ? state.scans.slice(0, 8).map(s => `
+            <div class="task-row">
+              <div class="task-body">
+                <div class="task-title">${escapeHtml(s.note || "Scanned entry")}</div>
+                <div class="task-sub">${s.stat} · <span>+15 XP</span> · ${s.time}</div>
+              </div>
+            </div>`).join("")
+        : `<div class="cue-text" style="margin:0;">No scans logged yet.</div>`;
+
+      // Coach
+      document.getElementById("coachModeBadge").textContent = state.apiKey ? "Gemini API enabled" : "Local Coach";
+      document.getElementById("chatLog").innerHTML = state.chat.map(m =>
+        `<div class="msg ${m.role}">${escapeHtml(m.text)}</div>`
+      ).join("");
+      const log = document.getElementById("chatLog");
+      log.scrollTop = log.scrollHeight;
+
+      document.getElementById("apiKeyInput").value = state.apiKey || "";
     }
 
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function stopExercise() {
+      if (exTimer) { clearInterval(exTimer); exTimer = null; }
+    }
+
+    function completeExerciseReward() {
+      const ex = EXERCISES[state.exercise] || EXERCISES.Plank;
+      state.appSeconds[state.targetApp] = (state.appSeconds[state.targetApp] || 0) + ex.rewardSec;
+      state.xp += 15;
+      state.stats[ex.stat] = (state.stats[ex.stat] || 0) + 1;
+      exProgress = 0;
+      saveState(); render();
+      showToast(`+${Math.round(ex.rewardSec / 60)}m ${state.targetApp} & +15 XP`);
+    }
+
+    // Tabs
     document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const target = btn.dataset.tab;
-        ["today", "scan", "coach", "focus", "settings"].forEach(t => {
-          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== target);
-        });
-      };
+      btn.onclick = () => switchTab(btn.dataset.tab);
     });
-
-    document.getElementById("settingsGearBtn").onclick = () => {
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("openSettingsBtn").onclick = () => switchTab("settings");
+    function switchTab(tab) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       ["today", "scan", "coach", "focus", "settings"].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== "settings");
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
       });
-    };
+    }
 
+    // Modes & Quests
     document.getElementById("backToAutoBtn").onclick = () => { state.manualLock = false; state.mode = "School"; saveState(); render(); };
     document.getElementById("lowBatteryBtn").onclick = () => { state.lowBattery = !state.lowBattery; saveState(); render(); };
     document.getElementById("examCrunchBtn").onclick = () => { state.examCrunch = !state.examCrunch; saveState(); render(); };
-    document.getElementById("closeOrResetBtn").onclick = () => { state.hidden = {}; saveState(); render(); };
-
-    document.getElementById("plankToggleBtn").onclick = () => {
-      if (plankInterval) {
-        clearInterval(plankInterval);
-        plankInterval = null;
-        document.getElementById("plankToggleBtn").textContent = "Start Plank";
-        return;
-      }
-      document.getElementById("plankToggleBtn").textContent = "Pause Plank";
-      plankInterval = setInterval(() => {
-        plankSec += 1;
-        if (plankSec >= 30) {
-          plankSec = 0;
-          state.appSeconds[state.targetApp] = (state.appSeconds[state.targetApp] || 0) + 60;
-          saveState();
-        }
-        render();
-      }, 1000);
+    document.getElementById("restoreQuestsBtn").onclick = () => { state.hidden = {}; saveState(); render(); showToast("Quests restored"); };
+    document.getElementById("addQuestBtn").onclick = () => {
+      const title = document.getElementById("newQuestTitle").value.trim();
+      if (!title) return;
+      state.customQuests.push({
+        id: "c_" + Date.now(),
+        title,
+        stat: document.getElementById("newQuestStat").value,
+        slot: document.getElementById("newQuestSlot").value,
+        xp: 15
+      });
+      document.getElementById("newQuestTitle").value = "";
+      saveState(); render(); showToast("Quest added");
     };
 
-    document.getElementById("addMinuteBtn").onclick = () => {
+    // Focus actions
+    document.getElementById("add1mBtn").onclick = () => {
       state.appSeconds[state.targetApp] = (state.appSeconds[state.targetApp] || 0) + 60;
-      saveState();
+      saveState(); render(); showToast(`+1m ${state.targetApp}`);
+    };
+    document.getElementById("add5mBtn").onclick = () => {
+      state.appSeconds[state.targetApp] = (state.appSeconds[state.targetApp] || 0) + 300;
+      saveState(); render(); showToast(`+5m ${state.targetApp}`);
+    };
+    document.getElementById("exerciseToggleBtn").onclick = () => {
+      if (exTimer) { stopExercise(); render(); return; }
+      const ex = EXERCISES[state.exercise] || EXERCISES.Plank;
+      exTimer = setInterval(() => {
+        exProgress += 1;
+        if (exProgress >= ex.target) {
+          stopExercise();
+          completeExerciseReward();
+        } else {
+          render();
+        }
+      }, 1000);
       render();
     };
+    document.getElementById("exerciseCompleteBtn").onclick = () => { stopExercise(); completeExerciseReward(); };
 
-    document.getElementById("overrideBtn").onclick = () => {
-      state.overridesUsed += 1;
-      state.appSeconds[state.targetApp] = (state.appSeconds[state.targetApp] || 0) + 180;
-      saveState();
-      render();
+    // Scan & OCR
+    async function handleImageFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        latestScanDataUrl = String(reader.result || "");
+        const img = document.getElementById("scanPreview");
+        img.src = latestScanDataUrl;
+        img.classList.remove("hidden");
+        const statusEl = document.getElementById("scanExtractStatus");
+        if ("TextDetector" in window) {
+          try {
+            statusEl.textContent = "Scanning text...";
+            const detector = new window.TextDetector();
+            const blocks = await detector.detect(img);
+            const text = blocks.map(b => b.rawValue).join(" ").trim();
+            if (text) {
+              document.getElementById("scanNote").value = text;
+              statusEl.textContent = "Text detected from scan.";
+              return;
+            }
+          } catch {}
+        }
+        statusEl.textContent = "Image loaded — add a note or save directly.";
+      };
+      reader.readAsDataURL(file);
+    }
+    document.getElementById("cameraInput").onchange = e => handleImageFile(e.target.files[0]);
+    document.getElementById("uploadInput").onchange = e => handleImageFile(e.target.files[0]);
+    document.getElementById("saveScanBtn").onclick = () => {
+      const stat = document.getElementById("scanStat").value;
+      const note = document.getElementById("scanNote").value.trim() || "Photo scan";
+      state.scans.unshift({ note, stat, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+      state.xp += 15;
+      state.stats[stat] = (state.stats[stat] || 0) + 1;
+      document.getElementById("scanNote").value = "";
+      saveState(); render(); showToast("Scan saved (+15 XP)");
     };
 
-    document.getElementById("resetOverridesBtn").onclick = () => { state.overridesUsed = 0; saveState(); render(); };
-    document.getElementById("wipeDataBtn").onclick = () => { state = defaultState(); saveState(); render(); };
+    // AI Coach
+    async function askCoach(prompt) {
+      const text = prompt.trim();
+      if (!text) return;
+      state.chat.push({ role: "user", text });
+      saveState(); render();
+
+      if (state.apiKey) {
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `You are Ascend AI Coach. User stats: ${JSON.stringify(state.stats)}, XP: ${state.xp}, mode: ${state.mode}. Keep replies concise and actionable. User: ${text}`
+                }]
+              }]
+            })
+          });
+          const data = await res.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (reply) {
+            state.chat.push({ role: "bot", text: reply.trim() });
+            saveState(); render();
+            return;
+          }
+        } catch {}
+      }
+
+      const lowest = Object.entries(state.stats).sort((a, b) => a[1] - b[1])[0][0];
+      const reply =
+        `Mode: ${state.mode} · XP: ${state.xp} · Lowest stat: ${lowest}.\n` +
+        `• Lowest-stat move: log a quick ${lowest} task or scan.\n` +
+        `• Exercise swap: 20 Squats or 15 Push-ups in Focus Lock.\n` +
+        `• Target app: ${state.targetApp} (${Math.floor((state.appSeconds[state.targetApp] || 0) / 60)}m banked).`;
+      state.chat.push({ role: "bot", text: reply });
+      saveState(); render();
+    }
+
+    document.getElementById("chatForm").onsubmit = e => {
+      e.preventDefault();
+      const inp = document.getElementById("chatInput");
+      const val = inp.value;
+      inp.value = "";
+      askCoach(val);
+    };
+    document.querySelectorAll("[data-prompt]").forEach(b => {
+      b.onclick = () => askCoach(b.dataset.prompt);
+    });
+
+    // Settings
+    document.getElementById("saveSettingsBtn").onclick = () => {
+      state.apiKey = document.getElementById("apiKeyInput").value.trim();
+      saveState(); render(); showToast("Settings saved");
+    };
+    document.getElementById("resetTimersBtn").onclick = () => {
+      state.appSeconds = { TikTok: 0, YouTube: 0, Instagram: 0, Snapchat: 0, Reddit: 0 };
+      saveState(); render(); showToast("App timers reset");
+    };
+    document.getElementById("wipeAllBtn").onclick = () => {
+      state = defaultState();
+      saveState(); render(); showToast("All data reset");
+    };
 
     render();
   </script>
