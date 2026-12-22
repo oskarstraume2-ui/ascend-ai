@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F0F11" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Ascend AI</title>
+  <style>
+    :root {
+      --bg: #0F0F11;
+      --card: #1C1C1F;
+      --card-2: #242429;
+      --text: #F5F5F7;
+      --muted: #A1A1AA;
+      --line: #2E2E35;
+      --amber: #F59E0B;
+      --amber-bright: #FBBF24;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --ok: #22C55E;
+      --warn: #EF4444;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+      min-height: 100dvh;
+    }
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: max(16px, env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .brand h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .brand p { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .pill.amber { border-color: rgba(251, 191, 36, 0.45); color: var(--amber-bright); background: var(--amber-soft); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .card-title h2, .card-title h3 { margin: 0; font-size: 0.98rem; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    .mode-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    button {
+      font: inherit;
+      color: var(--text);
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+    button:active { transform: scale(0.98); }
+    button.active, button.primary {
+      background: var(--amber);
+      color: #14110B;
+      border-color: var(--amber-bright);
+    }
+    button.ghost { background: transparent; }
+    button.danger { border-color: rgba(239, 68, 68, 0.5); color: #FCA5A5; }
+    .task-list { display: flex; flex-direction: column; gap: 8px; }
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px;
+    }
+    .task.done { opacity: 0.65; }
+    .check {
+      width: 24px; height: 24px; border-radius: 8px;
+      border: 2px solid var(--amber);
+      background: transparent; padding: 0; flex: 0 0 24px;
+      display: grid; place-items: center; font-weight: 800;
+    }
+    .task.done .check { background: var(--amber); color: #14110B; }
+    .task-main { flex: 1; min-width: 0; text-align: left; background: none; border: none; padding: 0; }
+    .task-name { font-weight: 650; font-size: 0.92rem; }
+    .task-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .nav {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(15, 15, 17, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    }
+    .nav-inner {
+      max-width: 520px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    }
+    .nav button { padding: 8px 4px; font-size: 0.76rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    select, textarea, input {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      font: inherit;
+    }
+    textarea { min-height: 86px; resize: vertical; }
+    .timer { font-variant-numeric: tabular-nums; font-size: 1.5rem; font-weight: 800; color: var(--amber-bright); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: none; align-items: flex-end; justify-content: center; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 520px; max-height: 86dvh; overflow: auto;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 20px 20px 0 0; padding: 16px;
+    }
+    .svg-box {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+      padding: 10px; display: grid; place-items: center; margin: 10px 0;
+    }
+    .score-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+    .boot-err {
+      background: #2A1215; border: 1px solid #EF4444; color: #FECACA;
+      border-radius: 14px; padding: 14px; margin: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div id="boot-error" class="boot-err" style="display:none;"></div>
+  <div id="app" class="app"></div>
+
+  <div id="sheet" class="modal-backdrop" onclick="if(event.target===this)closeSheet()">
+    <div id="sheet-body" class="modal"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'ascend_ai_v5';
+    const APPS = ['TikTok', 'YouTube', 'Instagram', 'Snapchat', 'Reddit'];
+
+    const EXERCISES = {
+      plank: { label: 'Plank (30s = 1 min)', rateLabel: '30 sec', secondsPerMin: 30, repsPerMin: 0 },
+      pushups: { label: 'Push-ups (5/min)', rateLabel: '5 reps', secondsPerMin: 0, repsPerMin: 5 },
+      squats: { label: 'Squats (10/min)', rateLabel: '10 reps', secondsPerMin: 0, repsPerMin: 10 },
+      situps: { label: 'Sit-ups (10/min)', rateLabel: '10 reps', secondsPerMin: 0, repsPerMin: 10 }
+    };
+
+    const TASK_LIBRARY = {
+      cat_cow: {
+        id: 'cat_cow', title: 'Cat-Cow Mobility', xp: 15, area: 'Mobility',
+        cues: ['Start on hands and knees with wrists under shoulders.', 'Inhale: drop belly and lift chest gently.', 'Exhale: round spine and tuck chin for 6–8 slow cycles.'],
+        mistake: 'Avoid forcing range in your lower back; move with your breath.',
+        pose: 'knees'
+      },
+      chest_open: {
+        id: 'chest_open', title: 'Doorway Chest Opener', xp: 15, area: 'Posture',
+        cues: ['Forearms on frame at 90°, step one foot forward.', 'Keep ribs down and hold 30–45s per side.'],
+        mistake: 'Do not shrug shoulders toward your ears.',
+        pose: 'stand'
+      },
+      hip_flex: {
+        id: 'hip_flex', title: 'Hip-Flexor Lunge Stretch', xp: 20, area: 'Mobility',
+        cues: ['Half-kneeling stance, squeeze back glute lightly.', 'Shift hips forward slightly for 30s per side.'],
+        mistake: 'Over-arching the lumbar spine reduces the hip stretch.',
+        pose: 'lunge'
+      },
+      hamstring: {
+        id: 'hamstring', title: 'Seated Hamstring Reach', xp: 15, area: 'Mobility',
+        cues: ['Extend one leg, hinge from hips with a tall chest.', 'Hold 30s per side without bouncing.'],
+        mistake: 'Rounding from the neck instead of hinging at the pelvis.',
+        pose: 'sit'
+      },
+      wall_angels: {
+        id: 'wall_angels', title: 'Wall Angels', xp: 20, area: 'Posture',
+        cues: ['Back, head, and tailbone against a wall.', 'Slide arms up and down slowly within pain-free range.'],
+        mistake: 'Letting lower ribs flare off the wall.',
+        pose: 'stand'
+      },
+      thoracic: {
+        id: 'thoracic', title: 'Thoracic Open-Book Twist', xp: 15, area: 'Mobility',
+        cues: ['Lie on side with knees stacked at 90°.', 'Sweep top arm open and follow with your gaze.'],
+        mistake: 'Letting bottom knee lift off the floor.',
+        pose: 'knees'
+      },
+      walk_15: {
+        id: 'walk_15', title: '15-Min Brisk Reset Walk', xp: 25, area: 'Cardio',
+        cues: ['Leave phone in pocket for the first 5 minutes.', 'Keep an upright cadence and relaxed jaw.'],
+        mistake: 'Staring down at your screen the entire route.',
+        pose: 'walk'
+      },
+      breath_478: {
+        id: 'breath_478', title: '4-7-8 Downshift Breathing', xp: 15, area: 'Reset',
+        cues: ['Inhale 4s through nose, hold 7s, exhale 8s.', 'Complete 4 rounds before study or sleep.'],
+        mistake: 'Straining or gasping on the long exhale.',
+        pose: 'sit'
+      },
+      study_block: {
+        id: 'study_block', title: '25-Min Deep Study Sprint', xp: 35, area: 'School',
+        cues: ['Pick one concrete question or problem set.', 'Silence notifications and note next step at 25:00.'],
+        mistake: 'Switching tabs every two minutes.',
+        pose: 'sit'
+      },
+      backpack_prep: {
+        id: 'backpack_prep', title: 'Pack Bag & Tomorrow Checklist', xp: 15, area: 'School',
+        cues: ['Charger, assignments, and water bottle in place.', 'Set exact wake/start time.'],
+        mistake: 'Leaving loose papers unfiled.',
+        pose: 'stand'
+      },
+      plank_set: {
+        id: 'plank_set', title: 'Forearm Plank Hold', xp: 20, area: 'Strength',
+        cues: ['Elbows under shoulders, body in one straight line.', 'Brace abs and glutes; breathe steadily.'],
+        mistake: 'Hips sagging or piking high.',
+        pose: 'plank'
+      },
+      // 11 restorative Sick/Rest tasks (strictly isolated to sick mode)
+      sick_temp: { id: 'sick_temp', title: 'Measure temperature & mood', xp: 10, area: 'Rest', cues: ['Log current temp and 1–5 energy/mood rating.'], mistake: 'Turning recovery into a pass/fail grade.', pose: 'sit' },
+      sick_fluids: { id: 'sick_fluids', title: 'Warm fluids / electrolytes', xp: 10, area: 'Rest', cues: ['Sip water, broth, or decaf tea slowly.'], mistake: 'Chugging caffeine to push through.', pose: 'sit' },
+      sick_breath: { id: 'sick_breath', title: 'Gentle 4-7-8 breathing', xp: 10, area: 'Rest', cues: ['3–4 calm cycles lying down or reclined.'], mistake: 'Forcing deep lungs if congested.', pose: 'knees' },
+      sick_neck: { id: 'sick_neck', title: 'Micro neck release', xp: 10, area: 'Rest', cues: ['Tiny slow nods; stop immediately if dizzy.'], mistake: 'Fast circles.', pose: 'sit' },
+      sick_eyes: { id: 'sick_eyes', title: 'Screen-off eye rest (10m)', xp: 10, area: 'Rest', cues: ['Close eyes or look out a window.'], mistake: 'Scrolling in dim light.', pose: 'sit' },
+      sick_blanket: { id: 'sick_blanket', title: 'Thermal comfort check', xp: 10, area: 'Rest', cues: ['Adjust layers so you neither shiver nor sweat.'], mistake: 'Overheating.', pose: 'knees' },
+      sick_snack: { id: 'sick_snack', title: 'Light easy-digest snack', xp: 10, area: 'Rest', cues: ['Toast, banana, crackers, or yogurt.'], mistake: 'Skipping fuel all day.', pose: 'sit' },
+      sick_throat: { id: 'sick_throat', title: 'Throat / sinus soothing', xp: 10, area: 'Rest', cues: ['Warm mist, lozenge, or saline rinse if needed.'], mistake: 'Harsh clearing.', pose: 'stand' },
+      sick_defer: { id: 'sick_defer', title: 'Move non-urgent tasks', xp: 10, area: 'Rest', cues: ['Write one line noting what moves to tomorrow.'], mistake: 'Guilt-spiraling.', pose: 'sit' },
+      sick_dim: { id: 'sick_dim', title: 'Dim room & quiet hour', xp: 10, area: 'Rest', cues: ['Lower lamps and mute group chats.'], mistake: 'Late-night doomscrolling.', pose: 'knees' },
+      sick_checkin: { id: 'sick_checkin', title: 'Evening recovery log', xp: 15, area: 'Rest', cues: ['Note if tomorrow needs another Rest day.'], mistake: 'Forcing School mode too early.', pose: 'sit' }
+    };
+
+    const MODE_TASKS = {
+      school: ['study_block', 'backpack_prep', 'chest_open', 'walk_15', 'breath_478'],
+      weekend: ['cat_cow', 'hip_flex', 'walk_15', 'plank_set', 'thoracic'],
+      holiday: ['hamstring', 'wall_angels', 'walk_15', 'breath_478'],
+      sick: [
+        'sick_temp', 'sick_fluids', 'sick_breath', 'sick_neck', 'sick_eyes', 'sick_blanket',
+        'sick_snack', 'sick_throat', 'sick_defer', 'sick_dim', 'sick_checkin'
+      ]
+    };
+
+    const COACH_SCENARIOS = [
+      { id: 'crush', label: 'Talking to a crush', starter: 'Hey, I noticed you were also in that seminar—how did you find the reading?' },
+      { id: 'family', label: 'Awkward family interaction', starter: 'Relatives keep asking about grades/plans at dinner.' },
+      { id: 'group', label: 'Group project slackers', starter: 'Two people haven’t touched their slides and the draft is tomorrow.' },
+      { id: 'extension', label: 'Asking for an extension', starter: 'I had a rough week and need 24 hours on the lab report.' },
+      { id: 'presentation', label: 'Presentation nerves', starter: 'My hands shake and I rush when presenting.' },
+      { id: 'boundary', label: 'Setting a boundary', starter: 'A friend keeps calling late when I need sleep.' }
+    ];
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function defaultState() {
+      return {
+        version: 5,
+        tab: 'today',
+        mode: 'school',
+        modeLocked: false,
+        accent: '#F59E0B',
+        xp: 0,
+        streak: 1,
+        lastActiveDate: todayKey(),
+        completedByDate: {},
+        schoolHours: { start: '08:15', end: '15:00' },
+        focus: {
+          targetApp: 'TikTok',
+          exercise: 'plank',
+          remainingByApp: { TikTok: 0, YouTube: 0, Instagram: 0, Snapchat: 0, Reddit: 0 },
+          plankSeconds: 0,
+          plankRunning: false,
+          overrideCount: 0
+        },
+        coach: { scenario: 'crush', draft: '', history: [] }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        const merged = {
+          ...base,
+          ...parsed,
+          schoolHours: { ...base.schoolHours, ...(parsed.schoolHours || {}) },
+          focus: {
+            ...base.focus,
+            ...(parsed.focus || {}),
+            remainingByApp: { ...base.focus.remainingByApp, ...((parsed.focus && parsed.focus.remainingByApp) || {}) }
+          },
+          coach: { ...base.coach, ...(parsed.coach || {}) }
+        };
+        // Manual locks persist across midnights until explicitly unlocked.
+        if (merged.lastActiveDate !== todayKey()) {
+          if (!merged.modeLocked) {
+            const day = new Date().getDay();
+            merged.mode = (day === 0 || day === 6) ? 'weekend' : 'school';
+          }
+          merged.lastActiveDate = todayKey();
+        }
+        return merged;
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getModeTasks(mode) {
+      const ids = MODE_TASKS[mode] || MODE_TASKS.school;
+      return ids.map(id => TASK_LIBRARY[id]).filter(Boolean);
+    }
+
+    function completedSet() {
+      const key = `${todayKey()}:${state.mode}`;
+      return new Set(state.completedByDate[key] || []);
+    }
+
+    function toggleTask(id) {
+      const key = `${todayKey()}:${state.mode}`;
+      const list = new Set(state.completedByDate[key] || []);
+      const task = TASK_LIBRARY[id];
+      if (list.has(id)) {
+        list.delete(id);
+        state.xp = Math.max(0, state.xp - (task ? task.xp : 0));
+      } else {
+        list.add(id);
+        state.xp += task ? task.xp : 0;
+      }
+      state.completedByDate[key] = [...list];
+      save();
+      render();
+    }
+
+    function setMode(mode, manual = true) {
+      state.mode = mode;
+      if (manual) state.modeLocked = true;
+      save();
+      render();
+    }
+
+    function unlockAutoMode() {
+      state.modeLocked = false;
+      const day = new Date().getDay();
+      state.mode = (day === 0 || day === 6) ? 'weekend' : 'school';
+      save();
+      render();
+    }
+
+    function stickSvg(pose = 'stand') {
+      const arrows = {
+        plank: '<path d="M40 76 H140" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="4 3"/>',
+        lunge: '<path d="M132 54 L152 54" stroke="#FBBF24" stroke-width="2.5"/>',
+        walk: '<path d="M145 36 L166 36" stroke="#FBBF24" stroke-width="2.5"/>',
+        stand: '<path d="M44 48 Q64 26 84 48" fill="none" stroke="#FBBF24" stroke-width="2.5"/>',
+        knees: '<path d="M84 30 Q100 14 116 30" fill="none" stroke="#FBBF24" stroke-width="2.5"/>',
+        sit: '<path d="M118 46 Q136 58 124 76" fill="none" stroke="#FBBF24" stroke-width="2.5"/>'
+      };
+      const body = pose === 'plank'
+        ? '<circle cx="152" cy="56" r="9"/><line x1="143" y1="59" x2="54" y2="68" stroke-width="4"/><line x1="126" y1="62" x2="126" y2="84" stroke-width="4"/><line x1="54" y1="68" x2="34" y2="84" stroke-width="4"/>'
+        : '<circle cx="100" cy="24" r="9"/><line x1="100" y1="33" x2="100" y2="62" stroke-width="4"/><line x1="100" y1="42" x2="72" y2="54" stroke-width="4"/><line x1="100" y1="42" x2="128" y2="52" stroke-width="4"/><line x1="100" y1="62" x2="78" y2="88" stroke-width="4"/><line x1="100" y1="62" x2="124" y2="88" stroke-width="4"/>';
+      return `<svg width="200" height="100" viewBox="0 0 200 100" stroke="#F5F5F7" fill="none" stroke-linecap="round" stroke-linejoin="round">${arrows[pose] || arrows.stand}${body}</svg>`;
+    }
+
+    function openTaskSheet(id) {
+      const t = TASK_LIBRARY[id];
+      if (!t) return;
+      document.getElementById('sheet-body').innerHTML = `
+        <div class="card-title"><h3>${t.title}</h3><button class="ghost" onclick="closeSheet()">Close</button></div>
+        <div class="muted">${t.area} · +${t.xp} XP · Mode: ${state.mode}</div>
+        <div class="svg-box">${stickSvg(t.pose)}</div>
+        <ol style="padding-left:18px;margin:8px 0;line-height:1.5;">${t.cues.map(c => `<li>${c}</li>`).join('')}</ol>
+        <div class="card" style="background:var(--bg);margin-top:10px;"><strong>Common mistake:</strong> <span class="muted">${t.mistake}</span></div>
+      `;
+      document.getElementById('sheet').classList.add('open');
+    }
+
+    function closeSheet() {
+      document.getElementById('sheet').classList.remove('open');
+    }
+
+    function creditMinutes(app, mins) {
+      state.focus.remainingByApp[app] = (state.focus.remainingByApp[app] || 0) + mins * 60;
+      save();
+      render();
+    }
+
+    function logReps(mins) {
+      const app = state.focus.targetApp;
+      creditMinutes(app, mins);
+    }
+
+    function togglePlank() {
+      state.focus.plankRunning = !state.focus.plankRunning;
+      save();
+      render();
+    }
+
+    function emergencyOverride() {
+      const app = state.focus.targetApp;
+      state.focus.overrideCount += 1;
+      state.focus.remainingByApp[app] = Math.max(state.focus.remainingByApp[app] || 0, 180);
+      save();
+      render();
+    }
+
+    function fmtMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function coachScore(text) {
+      const len = text.trim().length;
+      const clarity = len > 12 ? 8.6 : 6.4;
+      const warmth = /hey|glad|appreciate|hope|sounds|thanks/i.test(text) ? 8.8 : 7.2;
+      const directness = len < 220 ? 8.5 : 7.4;
+      return { clarity, warmth, directness };
+    }
+
+    function sendCoach() {
+      const input = document.getElementById('coach-input');
+      const prompt = (input ? input.value : '').trim();
+      if (!prompt) return;
+      const sc = COACH_SCENARIOS.find(s => s.id === state.coach.scenario) || COACH_SCENARIOS[0];
+      const reply = `For **${sc.label}**, keep it natural and low-pressure: "${prompt.slice(0, 140)}" — then leave room for them to answer without over-explaining.`;
+      const tweak = 'Quick tweak: trim the first sentence by 3 words so it lands like a real text or spoken line.';
+      state.coach.history.unshift({ scenario: sc.label, prompt, reply, tweak, scores: coachScore(prompt) });
+      state.coach.draft = '';
+      save();
+      render();
+    }
+
+    setInterval(() => {
+      let dirty = false;
+      if (state.focus.plankRunning) {
+        state.focus.plankSeconds += 1;
+        dirty = true;
+        if (state.focus.plankSeconds >= 30) {
+          state.focus.plankSeconds -= 30;
+          const app = state.focus.targetApp;
+          state.focus.remainingByApp[app] = (state.focus.remainingByApp[app] || 0) + 60;
+        }
+      }
+      for (const app of APPS) {
+        if ((state.focus.remainingByApp[app] || 0) > 0) {
+          state.focus.remainingByApp[app] -= 1;
+          dirty = true;
+        }
+      }
+      if (dirty) {
+        save();
+        if (state.tab === 'focus') render();
+      }
+    }, 1000);
+
+    function renderToday() {
+      const tasks = getModeTasks(state.mode);
+      const done = completedSet();
+      return `
+        <div class="card">
+          <div class="card-title">
+            <h2>Schedule Mode</h2>
+            <span class="pill ${state.modeLocked ? 'amber' : ''}">${state.modeLocked ? 'Manual Lock' : 'Auto'}</span>
+          </div>
+          <div class="mode-grid">
+            ${['school','weekend','holiday','sick'].map(m => `
+              <button class="${state.mode === m ? 'active' : ''}" onclick="setMode('${m}', true)">${m === 'sick' ? 'Sick/Rest' : m[0].toUpperCase()+m.slice(1)}</button>
+            `).join('')}
+          </div>
+          ${state.modeLocked ? `<div style="margin-top:8px;"><button class="ghost" onclick="unlockAutoMode()">Back to Auto</button></div>` : ''}
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <h3>${state.mode === 'sick' ? 'Restorative Tasks (11)' : 'Today’s Quests'}</h3>
+            <span class="muted">${done.size}/${tasks.length} done</span>
+          </div>
+          <div class="task-list">
+            ${tasks.map(t => {
+              const isDone = done.has(t.id);
+              return `
+                <div class="task ${isDone ? 'done' : ''}">
+                  <button class="check" onclick="toggleTask('${t.id}')">${isDone ? '✓' : ''}</button>
+                  <button class="task-main" onclick="openTaskSheet('${t.id}')">
+                    <div class="task-name">${t.title}</div>
+                    <div class="task-meta">${t.area} · +${t.xp} XP · Tap for form guide</div>
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFocus() {
+      const f = state.focus;
+      const ex = EXERCISES[f.exercise] || EXERCISES.plank;
+      return `
+        <div class="card">
+          <div class="card-title"><h2>Per-App Focus Lock</h2><span class="pill amber">30s Plank = 1m</span></div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div>
+              <label class="muted">Single Target App</label>
+              <select onchange="state.focus.targetApp=this.value;save();render();">
+                ${APPS.map(a => `<option ${f.targetApp===a?'selected':''}>${a}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="muted">Exercise Rate</label>
+              <select onchange="state.focus.exercise=this.value;save();render();">
+                ${Object.entries(EXERCISES).map(([k,v]) => `<option value="${k}" ${f.exercise===k?'selected':''}>${v.label}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="card" style="background:var(--bg);">
+            <div class="card-title"><strong>Plank Timer (30s = 1 min of ${f.targetApp})</strong><span class="timer">${String(f.plankSeconds).padStart(2,'0')}s / 30s</span></div>
+            <div class="grid-2">
+              <button class="primary" onclick="togglePlank()">${f.plankRunning ? 'Pause Plank' : 'Start Plank'}</button>
+              <button onclick="logReps(1)">+1 Min (${ex.rateLabel})</button>
+            </div>
+          </div>
+          <div class="task-list" style="margin-top:10px;">
+            ${APPS.map(a => `
+              <div class="task">
+                <div class="task-main"><div class="task-name">${a}</div><div class="task-meta">${a===f.targetApp?'Selected single-app target':'Locked / separate timer'}</div></div>
+                <div class="timer" style="font-size:1.1rem;">${fmtMMSS(f.remainingByApp[a] || 0)}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div style="margin-top:10px;"><button class="danger" onclick="emergencyOverride()">Emergency Override (3m ${f.targetApp})</button></div>
+        </div>
+      `;
+    }
+
+    function renderCoach() {
+      const c = state.coach;
+      const sc = COACH_SCENARIOS.find(s => s.id === c.scenario) || COACH_SCENARIOS[0];
+      return `
+        <div class="card">
+          <div class="card-title"><h2>AI Coach</h2><span class="pill">Local Ready</span></div>
+          <label class="muted">Scenario</label>
+          <select onchange="state.coach.scenario=this.value;save();render();" style="margin-bottom:8px;">
+            ${COACH_SCENARIOS.map(s => `<option value="${s.id}" ${c.scenario===s.id?'selected':''}>${s.label}</option>`).join('')}
+          </select>
+          <div class="muted" style="margin-bottom:8px;">Starter: ${sc.starter}</div>
+          <textarea id="coach-input" placeholder="Paste what you want to say or what happened..." oninput="state.coach.draft=this.value;save();">${c.draft || ''}</textarea>
+          <div style="margin-top:8px;"><button class="primary" onclick="sendCoach()">Draft Reply & Score</button></div>
+        </div>
+        ${c.history.map(h => `
+          <div class="card">
+            <div class="muted">${h.scenario}</div>
+            <p style="margin:6px 0;">${h.reply}</p>
+            <div class="score-bar">
+              <span class="pill">Clarity ${h.scores.clarity}</span>
+              <span class="pill">Warmth ${h.scores.warmth}</span>
+              <span class="pill">Directness ${h.scores.directness}</span>
+            </div>
+            <div class="muted">${h.tweak}</div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function renderSettings() {
+      return `
+        <div class="card">
+          <div class="card-title"><h2>Settings & Storage</h2><span class="pill amber">${STORAGE_KEY}</span></div>
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div><label class="muted">School Start</label><input type="time" value="${state.schoolHours.start}" onchange="state.schoolHours.start=this.value;save();" /></div>
+            <div><label class="muted">School End</label><input type="time" value="${state.schoolHours.end}" onchange="state.schoolHours.end=this.value;save();" /></div>
+          </div>
+          <label class="muted">Warm Highlight Accent</label>
+          <div class="grid-2" style="margin-top:6px;">
+            <button onclick="document.documentElement.style.setProperty('--amber','#F59E0B');state.accent='#F59E0B';save();">Amber</button>
+            <button onclick="document.documentElement.style.setProperty('--amber','#FBBF24');state.accent='#FBBF24';save();">Warm Gold</button>
+          </div>
+          <div style="margin-top:12px;" class="muted">Emergency overrides used: ${state.focus.overrideCount}</div>
+        </div>
+      `;
+    }
+
+    function render() {
+      document.documentElement.style.setProperty('--amber', state.accent || '#F59E0B');
+      const body = state.tab === 'focus' ? renderFocus()
+        : state.tab === 'coach' ? renderCoach()
+        : state.tab === 'settings' ? renderSettings()
+        : renderToday();
+
+      document.getElementById('app').innerHTML = `
+        <div class="topbar">
+          <div class="brand">
+            <h1>Ascend AI</h1>
+            <p>${state.mode.toUpperCase()} · ${state.schoolHours.start}–${state.schoolHours.end}</p>
+          </div>
+          <div class="pill-row">
+            <span class="pill amber">${state.xp} XP</span>
+            <span class="pill">${state.streak}d</span>
+          </div>
+        </div>
+        ${body}
+        <nav class="nav"><div class="nav-inner">
+          <button class="${state.tab==='today'?'active':''}" onclick="state.tab='today';save();render();">Today</button>
+          <button class="${state.tab==='focus'?'active':''}" onclick="state.tab='focus';save();render();">Focus</button>
+          <button class="${state.tab==='coach'?'active':''}" onclick="state.tab='coach';save();render();">Coach</button>
+          <button class="${state.tab==='settings'?'active':''}" onclick="state.tab='settings';save();render();">Settings</button>
+        </div></nav>
+      `;
+    }
+
+    window.addEventListener('error', (e) => {
+      const el = document.getElementById('boot-error');
+      el.style.display = 'block';
+      el.textContent = `Boot recovery: ${e.message || 'Unknown error'}`;
+    });
+
+    render();
+  </script>
+</body>
+</html>
